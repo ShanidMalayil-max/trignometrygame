@@ -1,0 +1,184 @@
+/* W3.js inspired animations and styles */
+
+@keyframes w3-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes w3-slide-right {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes w3-slide-left {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes w3-slide-top {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes w3-slide-bottom {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes w3-zoom-in {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes w3-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes w3-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes w3-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-20px); }
+  60% { transform: translateY(-10px); }
+}
+
+/* W3.js style classes */
+.w3-animate-top {
+  animation: w3-slide-top 0.4s ease-in-out;
+}
+
+.w3-animate-bottom {
+  animation: w3-slide-bottom 0.4s ease-in-out;
+}
+
+.w3-animate-left {
+  animation: w3-slide-left 0.4s ease-in-out;
+}
+
+.w3-animate-right {
+  animation: w3-slide-right 0.4s ease-in-out;
+}
+
+.w3-animate-zoom {
+  animation: w3-zoom-in 0.6s ease-in-out;
+}
+
+.w3-animate-fade {
+  animation: w3-fade-in 0.8s ease-in-out;
+}
+
+.w3-animate-spin {
+  animation: w3-spin 2s linear infinite;
+}
+
+.w3-animate-pulse {
+  animation: w3-pulse 2s infinite;
+}
+
+.w3-animate-bounce {
+  animation: w3-bounce 1.5s infinite;
+}
+
+/* Game-specific animations */
+.game-card {
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.game-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.progress-bar {
+  transition: width 0.8s ease-out;
+}
+
+.math-equation {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+.canvas-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.control-panel {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.game-button {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: all 0.3s ease;
+}
+
+.game-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.game-button:active {
+  transform: translateY(0);
+}
+
+.score-display {
+  animation: w3-pulse 0.5s ease-in-out;
+}
+
+.correct-answer {
+  animation: w3-bounce 0.6s ease-in-out;
+}
+
+.wrong-answer {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Responsive design helpers */
+@media (max-width: 768px) {
+  .game-card {
+    margin: 0.5rem;
+  }
+  
+  .control-panel {
+    padding: 1rem;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
